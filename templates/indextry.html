@@ -1,0 +1,158 @@
+<!-- 🔐 SCREENSHOT PREVENTION (MAX POSSIBLE) -->
+<style>
+#ss-warning {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999999;
+  font-family: system-ui, Arial;
+}
+
+#ss-warning .card {
+  background: #fff;
+  padding: 22px 26px;
+  border-radius: 14px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+#ss-warning h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+#ss-warning p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+#ss-warning button {
+  margin-top: 14px;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+
+<div id="ss-warning">
+  <div class="card">
+    <h3>🚫 Screenshot Disabled</h3>
+    <p>Please download the mockup.<br>Screenshot is not allowed.</p>
+    <button onclick="hideSS()">OK</button>
+  </div>
+</div>
+
+<script>
+const popup = document.getElementById("ss-warning");
+
+function showSS() {
+  popup.style.display = "flex";
+}
+function hideSS() {
+  popup.style.display = "none";
+}
+
+/* ❌ Disable right click & drag */
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+
+/* 🚨 ALL COMMON SCREENSHOT KEYS */
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+
+  if (
+    e.key === "PrintScreen" ||
+    (e.ctrlKey && k === "p") ||
+    (e.ctrlKey && k === "s") ||
+    (e.ctrlKey && e.shiftKey && k === "s") ||
+    (e.metaKey && k === "shift") ||
+    (e.metaKey && k === "s")
+  ) {
+    showSS();
+    e.preventDefault();
+    return false;
+  }
+});
+
+/* 🚨 TAB SWITCH / SCREEN RECORDER */
+// document.addEventListener("visibilitychange", () => {
+//   if (document.visibilityState === "hidden") {
+//     showSS();
+//   }
+// });
+
+/* 🚨 WINDOW BLUR (mobile + desktop) */
+// window.addEventListener("blur", showSS);
+
+/* 🚫 PRINT */
+window.addEventListener("beforeprint", showSS);
+
+
+
+
+</script>
+<!-- 🔐 END -->
+
+
+
+
+
+
+<script>
+let CURRENT_SELECTED_PRODUCT = null;
+
+/* product select detect */
+document.addEventListener("click", function(e){
+  const item = e.target.closest(".product-item");
+  if(!item) return;
+
+  CURRENT_SELECTED_PRODUCT = item.dataset.product;
+});
+</script>
+<script>
+const PRODUCT_CART_LINKS = {
+  "Paper Cup": "https://greenwichpackaging.co.uk/products/paper-cup",
+  "Burger Box": "https://yourstore.com/burger-box",
+  "Paper Bag": "https://yourstore.com/paper-bag",
+  "Pizza Box": "https://yourstore.com/pizza-box"
+};
+
+function addToCart(){
+  if(!window.CURRENT_SELECTED_PRODUCT){
+    alert("Please select a product first");
+    return;
+  }
+
+  const link = PRODUCT_CART_LINKS[window.CURRENT_SELECTED_PRODUCT];
+
+  if(!link){
+    alert("Cart link not added for this product yet");
+    return;
+  }
+
+  window.open(link, "_blank");
+}
+</script>
+
+<script>
+window.CURRENT_SELECTED_PRODUCT = null;
+</script>
+<script>
+document.addEventListener("click", function(e){
+  const item = e.target.closest(".product-item");
+  if(!item) return;
+
+  // yahan product identify ho raha hai
+  window.CURRENT_SELECTED_PRODUCT =
+    item.dataset.product || item.querySelector("span")?.innerText;
+});
+</script>
+
